@@ -1,4 +1,4 @@
-name: ci_practice
+name: ci
 on: [push]
 jobs:
   tests:
