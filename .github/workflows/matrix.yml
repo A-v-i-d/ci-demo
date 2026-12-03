@@ -1,11 +1,11 @@
-name: martix-demo
+name: matrix-demo
 on: [push]
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.12', '3.13', '3.14']
+        python-version: ['3.12', '3.13', '3.11']
     steps:
       - uses: actions/checkouut@v4
       - uses: actions/setup-python@v5
