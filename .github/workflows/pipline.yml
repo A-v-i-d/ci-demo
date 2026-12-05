@@ -17,4 +17,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: dist
+          path: dist
       - run: cat dist/app.txt && echo "test ok"
