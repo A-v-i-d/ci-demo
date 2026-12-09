@@ -8,9 +8,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: pip install pytest
-      - run: pytest -v 2 >&1 | tee test.log
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          set -o pipefail
+          python -m pytest -v 2>&1 | tee test.log
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: test-log
           path: test.log
